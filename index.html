@@ -741,16 +741,6 @@
 
     <!-- ==================== TAB 7: SETTINGS & LOCAL BACKUP ==================== -->
     <section id="view-settings" class="tab-view hidden space-y-6">
-      <!-- Owner editable specialists: stored in salon settings, does not rewrite existing appointments -->
-      <div id="salonSpecialistsCard" class="bg-white dark:bg-[#1a141f] rounded-2xl border border-rose-100 dark:border-slate-800 shadow-sm p-5 space-y-4">
-        <h2 class="text-base font-extrabold text-slate-900 dark:text-white">إدارة الأخصائيات</h2>
-        <p class="text-xs text-slate-500 dark:text-slate-400">أضيفي أو عدّلي أو احذفي الأخصائيات. الحجوزات القديمة بتحتفظ بالأسماء المسجّلة فيها.</p>
-        <div class="flex flex-wrap gap-2">
-          <input id="salonSpecialistNew" type="text" maxlength="70" placeholder="اسم الأخصائية الجديدة" aria-label="اسم الأخصائية الجديدة" class="flex-1 min-w-[180px] px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm dark:text-white" />
-          <button id="salonSpecialistAdd" type="button" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-bold">إضافة أخصائية</button>
-        </div>
-        <div id="salonSpecialistsList" class="space-y-2"></div>
-      </div>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- Salon Info Settings (6 cols) -->
         <div class="lg:col-span-6 bg-white dark:bg-[#1a141f] rounded-2xl border border-rose-100 dark:border-slate-800 shadow-sm p-5 space-y-4">
@@ -970,20 +960,14 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1" data-i18n="specialistLabel">الأخصائية / الكوافيرة</label>
-            <select id="apptStaffInput" required class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1" data-i18n="statusLabel">حالة الموعد</label>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1" data-i18n="statusLabel">حالة الموعد</label>
             <select id="apptStatusInput" class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
               <option value="confirmed" data-i18n="statusConfirmed">مؤكد</option>
               <option value="pending" data-i18n="statusPending">قيد الانتظار</option>
               <option value="completed" data-i18n="statusCompleted">مكتمل</option>
               <option value="cancelled" data-i18n="statusCancelled">ملغى</option>
             </select>
-          </div>
         </div>
 
         <div>
@@ -1041,7 +1025,7 @@
           <input type="text" id="clientNameInput" placeholder="مثال: نادين خوري" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1" data-i18n="clientPhoneLabel">رقم الهاتف (واتساب)</label>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1" data-i18n="clientPhoneLabel">رقم الهاتف (اختياري - واتساب)</label>
           <input type="text" id="clientPhoneInput" placeholder="70 123 456" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
         </div>
         <div>
@@ -1690,7 +1674,6 @@ group by app_id;</pre>
         clearAllDataBtn: 'تصفير كافة البيانات',
         dateLabel: 'التاريخ',
         timeLabel: 'الوقت',
-        specialistLabel: 'الأخصائية / الكوافيرة',
         statusLabel: 'حالة الموعد',
         selectServicesForAppt: 'الخدمات المطلوبة في الموعد:',
         estTotalLabel: 'إجمالي الحجز المقدّر:',
@@ -1892,7 +1875,6 @@ group by app_id;</pre>
         clearAllDataBtn: 'Clear All Data',
         dateLabel: 'Date',
         timeLabel: 'Time',
-        specialistLabel: 'Stylist / Specialist',
         statusLabel: 'Status',
         selectServicesForAppt: 'Booked Services:',
         estTotalLabel: 'Est. Booking Total:',
@@ -1902,7 +1884,7 @@ group by app_id;</pre>
         cancelBtn: 'Cancel',
         saveBtn: 'Save',
         clientNameLabel: 'Client Name *',
-        clientPhoneLabel: 'Phone Number (WhatsApp)',
+        clientPhoneLabel: 'Phone Number (Optional - WhatsApp)',
         clientOpeningDebtLabel: 'Opening Unpaid Balance ($ - optional)',
         payDebtModalTitle: 'Record Client Payment or Booking Deposit',
         paymentTypeDeposit: '💵 Booking Deposit',
@@ -3076,7 +3058,7 @@ group by app_id;</pre>
               <div class="flex items-start justify-between gap-2">
                 <div>
                   <h4 class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">${clientName}</h4>
-                  <p class="text-xs text-slate-500">${clientPhone} • ${apt.staff || ''}</p>
+                  <p class="text-xs text-slate-500">${clientPhone}</p>
                 </div>
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeMap[apt.status] || badgeMap.confirmed}">${statusText}</span>
               </div>
@@ -3637,103 +3619,10 @@ function setupSalonBrandingUploads() {
 }
 
 
-    // Editable salon specialist names. Only future appointment pickers change; historical records stay intact.
-    function getSalonSpecialists() {
-      const saved = state.settings?.specialists;
-      const names = Array.isArray(saved) ? saved : ['RANA', 'Jana'];
-      return [...new Set(names.filter(v => typeof v === 'string').map(v => v.trim()).filter(Boolean))].slice(0, 50);
-    }
-    function renderSalonSpecialists() {
-      const names = getSalonSpecialists();
-      const list = document.getElementById('salonSpecialistsList');
-      if (list) {
-        list.replaceChildren();
-        if (!names.length) {
-          const empty = document.createElement('p');
-          empty.className = 'text-xs text-slate-500';
-          empty.textContent = 'لا توجد أخصائيات. أضيفي أول اسم من الأعلى.';
-          list.appendChild(empty);
-        }
-        names.forEach((name, index) => {
-          const row = document.createElement('div');
-          row.className = 'flex flex-wrap items-center gap-2';
-          const input = document.createElement('input');
-          input.type = 'text'; input.value = name; input.maxLength = 70;
-          input.dataset.specialistIndex = String(index);
-          input.setAttribute('aria-label', 'اسم الأخصائية');
-          input.className = 'flex-1 min-w-[150px] px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm dark:text-white';
-          const save = document.createElement('button');
-          save.type = 'button'; save.textContent = 'حفظ الاسم';
-          save.dataset.specialistAction = 'save'; save.dataset.specialistIndex = String(index);
-          save.className = 'px-3 py-2 rounded-xl bg-rose-100 text-rose-900 dark:bg-rose-950 dark:text-rose-200 text-xs font-bold';
-          const del = document.createElement('button');
-          del.type = 'button'; del.textContent = 'حذف';
-          del.dataset.specialistAction = 'delete'; del.dataset.specialistIndex = String(index);
-          del.className = 'px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white text-xs font-bold';
-          row.append(input, save, del); list.appendChild(row);
-        });
-      }
-      const select = document.getElementById('apptStaffInput');
-      if (select && select.tagName === 'SELECT') {
-        const previous = select.value;
-        const editingId = document.getElementById('apptEditId')?.value;
-        const historical = editingId ? state.appointments.find(a => a.id === editingId)?.staff : '';
-        select.replaceChildren(...names.map(name => {
-          const option = document.createElement('option');
-          option.value = name; option.textContent = name;
-          return option;
-        }));
-        if (historical && !names.includes(historical)) {
-          const option = document.createElement('option');
-          option.value = historical; option.textContent = historical + ' (محفوظ بالحجز القديم)';
-          select.appendChild(option);
-        }
-        select.value = [previous, historical].find(value => value && [...select.options].some(o => o.value === value)) || names[0] || '';
-      }
-    }
-    function bindSalonSpecialists() {
-      const card = document.getElementById('salonSpecialistsCard');
-      if (!card || card.dataset.bound === '1') return;
-      card.dataset.bound = '1';
-      const valid = name => !!name && name.length <= 70 && !/[<>\u0000-\u001f\u007f]/.test(name);
-      async function commit(names, button) {
-        state.settings = { ...(state.settings || {}), specialists: names };
-        await persistAndSync({ button, successMessage: 'تم حفظ الأخصائيات ومزامنتهن بنجاح.' });
-      }
-      card.addEventListener('click', async event => {
-        const button = event.target.closest('button');
-        if (!button || button.disabled) return;
-        const names = getSalonSpecialists();
-        let next;
-        if (button.id === 'salonSpecialistAdd') {
-          const field = document.getElementById('salonSpecialistNew');
-          const value = (field?.value || '').trim();
-          if (!valid(value)) { showToast('الاسم غير صالح. اكتبي اسماً من 1 إلى 70 حرفاً بدون رموز تحكّم.', 'error'); return; }
-          if (names.length >= 50) { showToast('وصلتِ للحد الأقصى وهو 50 أخصائية.', 'error'); return; }
-          if (names.some(v => v.toLocaleLowerCase() === value.toLocaleLowerCase())) { showToast('هالاسم موجود بالفعل باللائحة.', 'error'); return; }
-          next = [...names, value];
-          field.value = '';
-        } else if (button.dataset.specialistAction) {
-          const index = Number(button.dataset.specialistIndex);
-          if (!Number.isInteger(index) || index < 0 || index >= names.length) return;
-          if (button.dataset.specialistAction === 'delete') {
-            if (!confirm('حذف الأخصائية من اللائحة؟ الحجوزات القديمة لن تتغيّر.')) return;
-            next = names.filter((_, i) => i !== index);
-          } else {
-            const field = [...card.querySelectorAll('input[data-specialist-index]')].find(el => Number(el.dataset.specialistIndex) === index);
-            const value = (field?.value || '').trim();
-            if (!valid(value) || names.some((v,i) => i !== index && v.toLocaleLowerCase() === value.toLocaleLowerCase())) {
-              showToast('اسم الأخصائية غير صالح أو مكرّر.', 'error'); return;
-            }
-            next = names.slice(); next[index] = value;
-          }
-        } else return;
-        try { await commit(next, button); } catch(error) { showToast('تعذّر حفظ الأخصائيات: ' + error.message, 'error'); }
-      });
-      document.getElementById('salonSpecialistNew')?.addEventListener('keydown', event => {
-        if (event.key === 'Enter') { event.preventDefault(); document.getElementById('salonSpecialistAdd')?.click(); }
-      });
-    }
+    // Specialist selection is retired. Legacy appointment.staff values remain untouched for history.
+    function getSalonSpecialists() { return []; }
+    function renderSalonSpecialists() {}
+    function bindSalonSpecialists() {}
 
     function renderAll() {
       applyLanguageAndTheme();
@@ -3855,12 +3744,10 @@ function setupSalonBrandingUploads() {
       const existing = editId ? state.appointments.find(a => a.id === editId) : null;
       const selectedSrvs = existing ? (existing.serviceIds || []) : [];
 
-      renderSalonSpecialists();
       if (existing) {
         clientSel.value = existing.clientId;
         document.getElementById('apptDateInput').value = existing.date;
         document.getElementById('apptTimeInput').value = existing.time;
-        document.getElementById('apptStaffInput').value = existing.staff || getSalonSpecialists()[0] || '';
         document.getElementById('apptStatusInput').value = existing.status || 'confirmed';
         document.getElementById('apptDepositInput').value = displayInputAmount(existing.depositPaid || 0);
         document.getElementById('apptDepositMethod').value = existing.depositMethod || 'cash';
@@ -3868,7 +3755,6 @@ function setupSalonBrandingUploads() {
       } else {
         document.getElementById('apptDateInput').value = getTodayIso();
         document.getElementById('apptTimeInput').value = '11:00';
-        document.getElementById('apptStaffInput').value = getSalonSpecialists()[0] || '';
         document.getElementById('apptStatusInput').value = 'confirmed';
         document.getElementById('apptDepositInput').value = '0';
         document.getElementById('apptDepositMethod').value = 'cash';
@@ -4255,7 +4141,7 @@ function setupSalonBrandingUploads() {
             const srvs = (a.serviceIds || []).map(sid => state.services.find(s => s.id === sid)?.nameAr).filter(Boolean).join(' + ');
             const est = (a.serviceIds || []).reduce((s, sid) => s + (Number(state.services.find(x => x.id === sid)?.price) || 0), 0);
             const dep = Number(a.depositPaid) || 0;
-            return `• [${a.date === today ? 'اليوم' : a.date} - الساعة ${a.time}] ${c ? c.name : ''} مع ${a.staff}\n` +
+            return `• [${a.date === today ? 'اليوم' : a.date} - الساعة ${a.time}] ${c ? c.name : ''}\n` +
               `  الخدمات: ${srvs} (${formatMoney(est)}) | الرعبون المدفوع: ${formatMoney(dep)} | الباقي: ${formatMoney(Math.max(0, est - dep))}`;
           }).join('\n\n');
       }
@@ -4451,19 +4337,11 @@ function setupSalonBrandingUploads() {
         const clientId = document.getElementById('apptClientSelect').value;
         const date = document.getElementById('apptDateInput').value || getTodayIso();
         const time = document.getElementById('apptTimeInput').value || '11:00';
-        const staff = document.getElementById('apptStaffInput').value.trim();
         const status = document.getElementById('apptStatusInput').value;
         const depositPaid = Math.max(0, toUsdAmount(document.getElementById('apptDepositInput').value));
         const depositMethod = document.getElementById('apptDepositMethod').value || 'cash';
         const notes = document.getElementById('apptNotesInput').value.trim();
         const serviceIds = Array.from(document.querySelectorAll('.appt-srv-cb:checked')).map(cb => cb.value);
-        const activeSpecialists = getSalonSpecialists();
-        const originalStaff = editId ? state.appointments.find(a => a.id === editId)?.staff : '';
-        if (!staff || (!activeSpecialists.includes(staff) && !(editId && staff === originalStaff))) {
-          showToast('اختاري أخصائية موجودة حالياً بالقائمة.', 'error');
-          return;
-        }
-
         if (!clientId) {
           showToast(state.lang === 'ar' ? 'يرجى اختيار الزبونة' : 'Please select a client', 'error');
           return;
@@ -4477,7 +4355,7 @@ function setupSalonBrandingUploads() {
         if (editId) {
           const idx = state.appointments.findIndex(a => a.id === editId);
           if (idx > -1) {
-            state.appointments[idx] = { ...state.appointments[idx], clientId, date, time, staff, status, depositPaid, depositDate: state.appointments[idx].depositDate || (Number(state.appointments[idx].depositPaid) ? state.appointments[idx].date : getTodayIso()), depositMethod, notes, serviceIds, updatedAt: now };
+            state.appointments[idx] = { ...state.appointments[idx], clientId, date, time, status, depositPaid, depositDate: state.appointments[idx].depositDate || (Number(state.appointments[idx].depositPaid) ? state.appointments[idx].date : getTodayIso()), depositMethod, notes, serviceIds, updatedAt: now };
           }
         } else {
           state.appointments.push({
@@ -4485,7 +4363,6 @@ function setupSalonBrandingUploads() {
             clientId,
             date,
             time,
-            staff,
             status,
             depositPaid,
             depositDate: getTodayIso(),
